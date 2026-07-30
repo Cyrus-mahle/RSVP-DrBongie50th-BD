@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <!-- =========================================
+         WEBSITE INFORMATION
+         Author : Nyakama Mahle
+         Project: Dr. Bongie Peyana 50th Birthday
+         Purpose: Ultra-Luxury Men's Birthday Invitation Website
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official luxury invitation to Dr. Bongie Peyana's 50th Birthday Gala Celebration">
+    <meta name="keywords" content="Dr Bongie Peyana, 50th Birthday, Gala, Mthatha, Luxury Invitation">
+    <meta name="author" content="Nyakama Mahle">
+
+    <title>Dr. Bongie Peyana | 50th Birthday Gala Celebration</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /*===================================================
+                            CSS VARIABLES & THEMES
+        ===================================================*/
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F9E79F;
+            --gold-dark: #997A15;
+            --gold-metallic: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* DARK THEME (Default - Obsidian & Gold) */
+        html[data-theme="dark"] {
+            --bg-main: #060608;
+            --bg-card: rgba(18, 18, 22, 0.75);
+            --bg-alt: #0C0C10;
+            --text-main: #F0F0F3;
+            --text-muted: #A0A0AA;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --nav-bg: rgba(6, 6, 8, 0.85);
+            --shadow-card: 0 30px 60px rgba(0, 0, 0, 0.8);
+            --radial-glow: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+        }
+
+        /* LIGHT THEME (Champagne & Imperial Charcoal) */
+        html[data-theme="light"] {
+            --bg-main: #F7F5F0;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-alt: #EFECE6;
+            --text-main: #141416;
+            --text-muted: #5A5A62;
+            --glass-bg: rgba(0, 0, 0, 0.02);
+            --glass-border: rgba(180, 140, 40, 0.3);
+            --nav-bg: rgba(247, 245, 240, 0.88);
+            --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --radial-glow: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.8;     
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            background-image: var(--radial-glow);
+            background-attachment: fixed;
+        }
+
+        /* Luxury Gold Text Helper */
+        .gold-text {
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1280px;
+            margin: auto;
+        }
+
+        /* Section Separator Line */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto 40px;
+            gap: 15px;
+        }
+
+        .gold-divider::before, .gold-divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background: var(--gold-metallic);
+        }
+
+        .gold-divider span {
+            color: var(--gold-primary);
+            font-size: 14px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px var(--gold-glow); }
+            50% { box-shadow: 0 0 45px rgba(212, 175, 55, 0.45); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.5deg); }
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*===================================================
+                            ANNOUNCEMENT BAR
+        ===================================================*/
+        .announcement {
+            background: #000;
+            color: #FFF;
+            text-align: center;
+            padding: 12px 20px;
+            letter-spacing: 2px;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1001;
+            font-weight: 500;
+        }
+
+        .announcement strong {
+            color: var(--gold-primary);
+        }
+
+        /*===================================================
+                            NAVIGATION
+        ===================================================*/
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        nav {
+            width: 88%;
+            max-width: 1280px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .monogram {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--gold-primary);
+            font-size: 16px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gold-primary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            transition: 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -6px;
+            left: 0;
+            background: var(--gold-primary);
+            
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-metallic);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Theme Toggle Button */
+        .theme-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .theme-btn:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        /*===================================================
+                            HERO SECTION
+        ===================================================*/
+        .hero {
+            min-height: 100vh;
+            padding: 160px 0 100px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text-box {
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 24px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 26px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            text-transform: none;
+            font-style: italic;
+        }
+
+        .hero-tagline {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            border-left: 2px solid var(--gold-primary);
+            padding-left: 15px;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .meta-item h4 {
+            font-size: 10px;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-item p {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Luxury Hero Slider Framework */
+        .hero-image-frame {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            height: 580px;
+            margin: auto;
+            border-radius: 200px 200px 20px 20px;
+            padding: 15px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-card);
+            background: var(--glass-bg);
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .hero-image-frame::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 200px 200px 20px 20px;
+            padding: 1px;
+            background: var(--gold-metallic);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 180px 180px 12px 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            animation: kenBurns 12s infinite alternate;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Floating Crest Badge */
+        .crest-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 110px;
+            height: 110px;
+            background: #000;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: pulseGlow 4s infinite;
+            z-index: 5;
+        }
+
+        .crest-badge span {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .crest-badge small {
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /*===================================================
+                            COUNTDOWN TIMER
+        ===================================================*/
+        .countdown-wrapper {
+            margin-top: 30px;
+        }
+
+        #countdown {
+            display: flex;
+            gap: 15px;
+        }
+
+        .time-card {
+            min-width: 85px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-card);
+        }
+
+        .time-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+        }
+
+        .time-card span {
+            display: block;
+            font-size: 32px;
+            font-family: 'Cinzel', serif;
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .time-card small {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        /*===================================================
+                            BUTTONS & CTA
+        ===================================================*/
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 35px;
+        }
+
+        .btn-gold {
+            padding: 16px 40px;
+            background: var(--gold-metallic);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px var(--gold-glow);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(212, 175, 55, 0.45);
+        }
+
+        .btn-outline {
+            padding: 16px 35px;
+            background: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+            transform: translateY(-4px);
+        }
+
+        /*===================================================
+                            ABOUT SECTION
+        ===================================================*/
+        #about {
+            padding: 120px 0;
+            background: var(--bg-alt);
+            position: relative;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 70px 50px;
+            text-align: center;
+            max-width: 960px;
+            margin: auto;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '50';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 220px;
+            font-weight: 900;
+            color: var(--gold-primary);
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .about-card h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /*===================================================
+                            PROGRAMME SECTION
+        ===================================================*/
+        #programme {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+        }
+
+        .programme-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .programme-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px;
+            transition: var(--transition-smooth);
+            position: relative;
+            box-shadow: var(--shadow-card);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .programme-card:hover {
+            border-color: var(--gold-primary);
+        }
+
+        .day-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--glass-bg);
+            border: 1px solid var(--gold-primary);
+            border-radius: 30px;
+            color: var(--gold-primary);
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .programme-card h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .programme-card h4 {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 35px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: none;
+            letter-spacing: 1px;
+        }
+
+        .timeline {
+            list-style: none;
+            position: relative;
+        }
+
+        .timeline-item {
+            padding-left: 45px;
+            position: relative;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .timeline-icon-box {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 0 10px var(--gold-glow);
+            z-index: 2;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 13px;
+            top: 30px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: var(--glass-border);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .time-title-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .timeline-time {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-event-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .timeline-details {
+            list-style-type: none;
+            margin-top: 6px;
+            padding-left: 0;
+        }
+
+        .timeline-details li {
+            position: relative;
+            padding-left: 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+
+        .timeline-details li::before {
+            content: "•";
+            color: var(--gold-primary);
+            position: absolute;
+            left: 0;
+            font-size: 14px;
+        }
+
+        /*===================================================
+                            GIFTS SECTION
+        ===================================================*/
+        .info-single-grid {
+            display: flex;
+            justify-content: center;
+            margin: 100px 0;
+        }
+
+        .info-box {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-smooth);
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .info-box:hover {
+            border-color: var(--gold-primary);
+        }
+
+        .info-box h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .info-box-icon {
+            font-size: 36px;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        /*===================================================
+                            PHOTO GALLERY
+        ===================================================*/
+        #gallery {
+            padding: 120px 0;
+            background: var(--bg-alt);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 350px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-card);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease, filter 0.8s ease;
+            filter: grayscale(30%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: #FFF;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /*===================================================
+                            VENUE SECTION
+        ===================================================*/
+        #venue {
+            padding: 120px 0;
+        }
+
+        .venue-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .venue-info {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .venue-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+        }
+
+        html[data-theme="dark"] .venue-map iframe {
+            filter: invert(90%) hue-rotate(180deg) contrast(100%);
+        }
+
+        /*===================================================
+                            CONTACT SECTION
+        ===================================================*/
+        #contact {
+            padding: 120px 0;
+            background: var(--bg-alt);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-card);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-primary);
+        }
+
+        .contact-card i {
+            font-size: 24px;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+        }
+
+        .contact-card p, .contact-card a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold-primary);
+        }
+
+        /*===================================================
+                            RSVP MODAL POPUP
+        ===================================================*/
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-primary);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /*===================================================
+                            FOOTER
+        ===================================================*/
+        footer {
+            background: #000;
+            color: #FFF;
+            text-align: center;
+            padding: 80px 20px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /*===================================================
+                            RESPONSIVE DESIGN
+        ===================================================*/
+        @media screen and (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                justify-content: center;
+            }
+
+            .hero-tagline {
+                border-left: none;
+                padding-left: 0;
+            }
+
+            .event-meta {
+                justify-content: center;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            #countdown {
+                justify-content: center;
+            }
+
+            .venue-card {
+                grid-template-columns: 1fr;
+            }
+
+            .venue-map iframe {
+                height: 300px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-image-frame {
+                max-width: 320px;
+                height: 420px;
+            }
+
+            .time-card {
+                min-width: 70px;
+                padding: 10px;
+            }
+
+            .time-card span {
+                font-size: 24px;
+            }
+
+            .programme-card {
+                padding: 30px 20px;
+            }
+
+            .timeline-item {
+                padding-left: 38px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!--====================================================
+                NAVIGATION BAR
+=====================================================-->
+<header>
+    <nav>
+        <div class="logo-box">
+            <div class="monogram">BP</div>
+            <div class="logo-text gold-text">BP50 GALA</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#about"><i class="fa-solid fa-crown"></i> About</a></li>
+            <li><a href="#programme"><i class="fa-solid fa-list-check"></i> Programme</a></li>
+            <li><a href="#gallery"><i class="fa-solid fa-images"></i> Gallery</a></li>
+            <li><a href="#venue"><i class="fa-solid fa-location-dot"></i> Venue</a></li>
+            <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle Mode">
+                <span id="themeIcon">☀️</span> <span id="themeText">Light</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!--====================================================
+                    HERO SECTION
+=====================================================-->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-grid">
+            
+            <!-- Left Text Box -->
+            <div class="hero-text-box">
+                <p class="hero-subtitle">Cordially Inviting You To Celebrate</p>
+                <h2>50th Birthday Gala Dinner</h2>
+                <p class="hero-tagline">An extraordinary event honoring 50 years of grace, leadership, and distinguished excellence.</p>
+                
+                <div class="event-meta">
+                    <div class="meta-item">
+                        <h4><i class="fa-regular fa-calendar-check"></i> DATE</h4>
+                        <p>Friday, 02 July 2027</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4><i class="fa-solid fa-location-dot"></i> LOCATION</h4>
+                        <p>Dan's Lounge, Mthatha</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4><i class="fa-solid fa-user-tie"></i> DRESS CODE</h4>
+                        <p>Black Tie Elegance</p>
+                    </div>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="countdown-wrapper">
+                    <div id="countdown">
+                        <div class="time-card"><span id="days">00</span><small>Days</small></div>
+                        <div class="time-card"><span id="hours">00</span><small>Hours</small></div>
+                        <div class="time-card"><span id="minutes">00</span><small>Minutes</small></div>
+                        <div class="time-card"><span id="seconds">00</span><small>Seconds</small></div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-gold" id="openRsvpBtn"><i class="fa-solid fa-paper-plane"></i> RSVP Attendance</button>
+                    <a href="#programme" class="btn-outline"><i class="fa-solid fa-clock"></i> View Programme</a>
+                </div>
+            </div>
+
+            <!-- Right Animated Multi-Photo Hero Slider -->
+            <div class="hero-image-frame">
+                <div class="slider-container">
+                    <div class="slide active" style="background-image: url('images/img1.jpeg');"></div>
+                    <div class="slide" style="background-image: url('images/img7.jpeg');"></div>
+                    <div class="slide" style="background-image: url('images/img2.jpeg');"></div>
+                </div>
+                <!-- Crest Overlay Badge -->
+                <div class="crest-badge">
+                    <span>50</span>
+                    <small>Years</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!--=========================================================
+                    MAIN CONTENT AREA
+==========================================================-->
+<main>
+
+    <!--=========================================================
+                        ABOUT SECTION
+    ==========================================================-->
+    <section id="about" class="reveal">
+        <div class="container">
+            <div class="about-card">
+                <h2 class="gold-text">A Golden Legacy</h2>
+                <div class="gold-divider"><span>✦</span></div>
+                <p>
+                    You are cordially invited to celebrate the landmark 50th Birthday of <strong>Dr. Bongie Peyana</strong>. 
+                    This black-tie gala dinner honors half a century of wisdom, dedication, family leadership, and enduring impact.
+                </p>
+                <p>
+                    Join family, esteemed colleagues, and close friends for an unforgettable evening of tributes, dining, and celebration as we salute an extraordinary gentleman entering his finest chapter yet.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!--=========================================================
+                    PROGRAMME SECTION
+    ==========================================================-->
+    <section id="programme" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="gold-text">Programme Director's Running Order</h2>
+                <div class="gold-divider"><span>✦</span></div>
+            </div>
+
+            <div class="programme-grid">
+                <!-- Programme Card -->
+                <article class="programme-card">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <span class="day-badge"><i class="fa-solid fa-champagne-glasses"></i> BLACK TIE GALA DINNER</span>
+                        <h3>50 Years of Grace, Wisdom & Excellence</h3>
+                        <h4>Friday, 02 July 2027 • Official Schedule</h4>
+                    </div>
+                    
+                    <ul class="timeline">
+                        <!-- Item 1 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-wine-glass-side"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">17:00 – 18:00</span>
+                                <span class="timeline-event-title">Red Carpet & Champagne Reception</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Guest arrivals & registration</li>
+                                <li>Red carpet photography</li>
+                                <li>Welcome drinks</li>
+                                <li>Live background music (Saxophonist / String Quartet)</li>
+                                <li>Networking</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 2 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-star"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">18:00 – 18:10</span>
+                                <span class="timeline-event-title">Grand Entrance of Dr. Bongie Peyana</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>High-energy dramatic introduction</li>
+                                <li>Entrance musical cue & visual backdrop presentation</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 3 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-bullhorn"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">18:10 – 18:20</span>
+                                <span class="timeline-event-title">Opening & Official Welcome</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Welcome remarks by Programme Director</li>
+                                <li>Acknowledgement of dignitaries, family, and distinguished guests</li>
+                                <li>Housekeeping notes & evening protocol</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 4 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-compass"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">18:20 – 18:30</span>
+                                <span class="timeline-event-title">Purpose of the Evening</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Reflection on celebrating 50 years of life, leadership, and impact</li>
+                                <li>Setting a warm, elegant tone for the celebration</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 5 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-utensils"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">18:30 – 19:15</span>
+                                <span class="timeline-event-title">Starters & Opening Refreshments</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Starters served (Pre-set on tables)</li>
+                                <li>Background music & relaxed table conversations</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 6 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-users"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">19:15 – 19:35</span>
+                                <span class="timeline-event-title">Family & Friends Tribute Session</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Personal reflections from key family members</li>
+                                <li>Short messages & shared memories from close friends (3–4 mins per speaker)</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 7 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-music"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">19:35 – 19:45</span>
+                                <span class="timeline-event-title">Entertainment Interlude</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Feature musical performance</li>
+                                <li>Open bar service reminder</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 8 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">19:45 – 20:05</span>
+                                <span class="timeline-event-title">"Farewell to the 40s, Welcome to the 50s"</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Academic Colleague: Tribute to professional excellence (3–5 mins)</li>
+                                <li>Close Friend: Personal reflection on the journey (3–5 mins)</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 9 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-hands-praying"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">20:05 – 20:25</span>
+                                <span class="timeline-event-title">Words of Wisdom & Special Tributes</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Community Leader: Words of encouragement & reflection</li>
+                                <li>Faith Leader: Blessing & spiritual reflection</li>
+                                <li>Special Item: Live performance / tribute presentation</li>
+                                <li>Main Course Service Begins</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 10 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-film"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">20:25 – 20:40</span>
+                                <span class="timeline-event-title">Keynote Reflections & Video Tribute</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Symbolic reflection on Dr. Peyana's life journey</li>
+                                <li>Feature Video Presentation: "50 Years of Grace, Wisdom & Excellence"</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 11 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-glasses"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">20:40 – 20:55</span>
+                                <span class="timeline-event-title">Official Toast to Dr. Bongie Peyana</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>The Birthday Toast</li>
+                                <li>Champagne pour & raising of glasses</li>
+                                <li>Collective birthday wishes from guests</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 12 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-cake-candles"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">20:55 – 21:10</span>
+                                <span class="timeline-event-title">Cake Cutting Ceremony</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Traditional Birthday Song</li>
+                                <li>Official cake cutting</li>
+                                <li>Stage & group photo session with key guests/family</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 13 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-microphone"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">21:10 – 21:30</span>
+                                <span class="timeline-event-title">Response & Vote of Thanks</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li><strong>Dr. Bongie Peyana:</strong> Personal reflections on her 50-year journey</li>
+                                <li>Heartfelt gratitude to family, friends, and supporters</li>
+                                <li>Her vision and aspirations for the future</li>
+                            </ul>
+                        </li>
+
+                        <!-- Item 14 -->
+                        <li class="timeline-item">
+                            <div class="timeline-icon-box"><i class="fa-solid fa-icons"></i></div>
+                            <div class="time-title-row">
+                                <span class="timeline-time">21:30 – 23:30</span>
+                                <span class="timeline-event-title">Celebration, After-Party & Socializing</span>
+                            </div>
+                            <ul class="timeline-details">
+                                <li>Opening of the dance floor (Live Band / DJ)</li>
+                                <li>Dessert service & networking</li>
+                                <li>Casual photo opportunities and celebration until close</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!--=========================================================
+                        GIFT REGISTRY
+    ==========================================================-->
+    <section class="container reveal">
+        <div class="info-single-grid">
+            <!-- Gift Vouchers Box -->
+            <div class="info-box">
+                <div class="info-box-icon"><i class="fa-solid fa-gift"></i></div>
+                <h3 class="gold-text">Gift Registry</h3>
+                <p>Your presence is our greatest honor. Should you wish to bless Dr. Peyana with a gift, vouchers are preferred from:</p>
+                <div style="margin-top: 25px;">
+                    <strong style="color: var(--gold-primary); font-size: 18px; letter-spacing: 2px;">MAXHOSA AFRICA</strong> 
+                    <span style="margin: 0 10px; color: var(--text-muted);">|</span> 
+                    <strong style="color: var(--gold-primary); font-size: 18px; letter-spacing: 2px;">BOGART MAN</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--=========================================================
+                            GALLERY
+    ==========================================================-->
+    <section id="gallery" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="gold-text">Memories & Moments</h2>
+                <div class="gold-divider"><span>✦</span></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/img0.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Celebrations</p></div></div>
+                <div class="gallery-item"><img src="images/img1.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Portrait</p></div></div>
+                <div class="gallery-item"><img src="images/img2.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Legacy</p></div></div>
+                <div class="gallery-item"><img src="images/img3.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Family</p></div></div>
+                <div class="gallery-item"><img src="images/img4.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Milestone</p></div></div>
+                <div class="gallery-item"><img src="images/img5.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Friends</p></div></div>
+                <div class="gallery-item"><img src="images/img6.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Gathering</p></div></div>
+                <div class="gallery-item"><img src="images/img7.jpeg" alt="Gallery photo"><div class="gallery-overlay"><p>Honour</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!--=========================================================
+                        VENUE SECTION
+    ==========================================================-->
+    <section id="venue" class="reveal">
+        <div class="container">
+            <div class="venue-card">
+                <div class="venue-info">
+                    <h3 class="gold-text">The Venue</h3>
+                    <h2 style="font-size: 32px; margin-bottom: 10px;">Dan's Lounge</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;"><i class="fa-solid fa-map-pin" style="color: var(--gold-primary);"></i> Mthatha, Eastern Cape, South Africa</p>
+                    <p style="font-size: 14px; line-height: 1.8;">
+                        A premier luxury lounge located in the heart of Mthatha, offering world-class hospitality for this landmark celebration.
+                    </p>
+                </div>
+                <div class="venue-map">
+                    <iframe title="Google Map" src="https://www.google.com/maps?q=Dan's+Lounge+Mthatha&output=embed" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--=========================================================
+                        CONTACT SECTION
+    ==========================================================-->
+    <section id="contact" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="gold-text">Event Contact</h2>
+                <div class="gold-divider"><span>✦</span></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>CONTACT PERSON</h3>
+                    <p>Luyanda Lunika</p>
+                    <p>Maqolo Ayanda</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <h3>PHONE INQUIRIES</h3>
+                    <p><a href="tel:+27765104401">076 510 4401</a></p>
+                    <p><a href="tel:+27765104401">082 662 1452</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>EMAIL CORRESPONDENCE</h3>
+                    <p><a href="mailto:llunika.lunika21@gmail.com">llunika.lunika21@gmail.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-hourglass-end"></i>
+                    <h3>RSVP DEADLINE</h3>
+                    <p style="color: var(--gold-primary); font-weight: 600;">30 November 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--=========================================================
+                        RSVP POPUP MODAL
+    ==========================================================-->
+    <div class="modal" id="rsvpModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeRsvpBtn">&times;</button>
+            <h2 class="gold-text" style="text-align: center; margin-bottom: 15px;">Confirm Attendance</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 30px;">
+                Please confirm your presence for Dr. Bongie Peyana's 50th Gala Celebration.
+            </p>
+            <div style="text-align: center;">
+                <a href="https://mahle-nyakama-forms.netlify.app/" target="_blank" rel="noopener" class="btn-gold" style="width: 100%;"><i class="fa-solid fa-external-link"></i> Proceed to Official RSVP Form</a>
+            </div>
+        </div>
+    </div>
+
+    <!--=========================================================
+                        FOOTER
+    ==========================================================-->
+    <footer>
+        <div class="container">
+            <h2 class="gold-text">Dr. Bongie Peyana</h2>
+            <p style="letter-spacing: 3px; font-weight: 600; color: #FFF;">50 YEARS OF EXCELLENCE</p>
+            <p style="margin-top: 25px;"><i class="fa-solid fa-calendar-day"></i> Friday, 02 July 2027 • Dan's Lounge, Mthatha</p>
+            <p>Designed & Developed by <strong>Nyakama Mahle</strong></p>
+            <p style="font-size: 11px; margin-top: 15px;">© 2027 Dr. Bongie Peyana 50th Birthday. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+/* Theme Toggle System */
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const themeText = document.getElementById('themeText');
+const htmlEl = document.documentElement;
+
+themeBtn.addEventListener('click', () => {
+    const currentTheme = htmlEl.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    htmlEl.setAttribute('data-theme', newTheme);
+    themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    themeText.textContent = newTheme === 'dark' ? 'Light' : 'Dark';
+});
+
+/* Hero Image Crossfade Slideshow */
+const slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+
+function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+}
+setInterval(nextSlide, 4500);
+
+/* Countdown Timer */
+const eventDate = new Date("2027-07-02T17:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "<h3 class='gold-text'>The Celebration Has Begun</h3>";
+        return;
+    }
+
+    document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000);
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* Scroll Reveal Observer */
+function revealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(element => {
+        const top = element.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) {
+            element.classList.add('active');
+        }
+    });
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+/* RSVP Modal Handler */
+const rsvpModal = document.getElementById('rsvpModal');
+const openRsvpBtn = document.getElementById('openRsvpBtn');
+const closeRsvpBtn = document.getElementById('closeRsvpBtn');
+
+openRsvpBtn.addEventListener('click', () => rsvpModal.classList.add('active'));
+closeRsvpBtn.addEventListener('click', () => rsvpModal.classList.remove('active'));
+rsvpModal.addEventListener('click', (e) => {
+    if (e.target === rsvpModal) rsvpModal.classList.remove('active');
+});
+</script>
+
+</body>
+
+</html>
