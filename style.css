@@ -795,37 +795,206 @@ html[data-theme="light"] .time-card span {
     font-size: 24px;
     cursor: pointer;
 }
+/* ==========================================
+   TABLETS
+========================================== */
+@media (max-width: 992px) {
 
-/*===================================================
-                    RESPONSIVE DESIGN
-===================================================*/
-@media screen and (max-width: 992px) {
-    .menu-btn {
-        display: flex;
+    .menu-btn{
+        display:flex;
     }
 
-    .nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--nav-bg);
-        flex-direction: column;
-        padding: 25px 0;
-        gap: 20px;
-        display: none;
+    .nav-links{
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:var(--nav-bg);
+        flex-direction:column;
+        gap:20px;
+        padding:25px;
+        display:none;
+        z-index:999;
     }
 
-    .nav-links.nav-active {
-        display: flex;
+    .nav-links.nav-active{
+        display:flex;
     }
 
-    .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
+    .hero-grid,
+    .venue-card{
+        grid-template-columns:1fr;
+        text-align:center;
     }
 
-    .venue-card {
-        grid-template-columns: 1fr;
+    .hero-image-frame{
+        order:-1;
     }
+
+    .event-meta{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .btn-group{
+        justify-content:center;
+    }
+
+    #countdown{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .programme-compact-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+@media (max-width:576px){
+
+    nav{
+        width:94%;
+        padding:14px 0;
+    }
+
+    .logo-text{
+        font-size:15px;
+        letter-spacing:1px;
+        line-height:1.4;
+    }
+
+    .hero{
+        padding:120px 0 70px;
+    }
+
+    .hero-grid{
+        gap:35px;
+    }
+
+    .hero h2{
+        font-size:21px;
+        line-height:1.5;
+    }
+
+    .hero-tagline{
+        font-size:14px;
+        border:none;
+        padding-left:0;
+    }
+
+    .hero-image-frame{
+        max-width:300px;
+        height:390px;
+    }
+
+    .crest-badge{
+        width:75px;
+        height:75px;
+        right:-8px;
+        bottom:-8px;
+    }
+
+    .crest-badge span{
+        font-size:22px;
+    }
+
+    .event-meta{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .meta-item{
+        text-align:center;
+    }
+
+    .meta-item h4{
+        justify-content:center;
+    }
+
+    #countdown{
+        gap:10px;
+    }
+
+    .time-card{
+        min-width:68px;
+        padding:10px;
+    }
+
+    .time-card span{
+        font-size:24px;
+    }
+
+    .btn-group{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .btn-gold,
+    .btn-outline{
+        width:100%;
+        justify-content:center;
+        padding:15px;
+    }
+
+    .info-box{
+        padding:30px 20px;
+    }
+
+    .venue-info{
+        padding:30px 20px;
+    }
+
+    .contact-card{
+        padding:25px 18px;
+    }
+
+}
+@media (max-width:390px){
+
+    .container{
+        width:92%;
+    }
+
+    .logo-text{
+        font-size:13px;
+    }
+
+    .hero h2{
+        font-size:18px;
+    }
+
+    .hero-tagline{
+        font-size:13px;
+    }
+
+    .hero-image-frame{
+        max-width:260px;
+        height:340px;
+    }
+
+    .time-card{
+        min-width:60px;
+    }
+
+    .time-card span{
+        font-size:20px;
+    }
+
+    .section-header h2{
+        font-size:30px;
+    }
+
+    .programme-item{
+        padding:14px;
+        gap:12px;
+    }
+
+    .prog-title{
+        font-size:13px;
+    }
+
+    .modal-content{
+        padding:30px 20px;
+    }
+
 }
